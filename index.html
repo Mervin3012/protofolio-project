@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mervin's Portfolio</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{scroll-behavior:smooth;font-family:'Alice',serif;color: rgb(18, 18, 18);}
+/* .navbar{background:#eaeded;color: rgb(5, 5, 5);} */
+.navbar{
+  background:#e5e8eb !important;
+  color:rgb(144, 6, 88);
+}
+.navbar .nav-link{
+  color:rgb(20, 20, 20);
+  font-weight:bolder;
+  font-size: 18px;
+  transition:color 0.3s,border-bottom 0.3s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active{
+  color:rgb(144, 6, 88);
+  border-bottom:2px solid rgb(144, 6, 88);
+}
+
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(135deg,#d4d5dd 0%,#81c2d3 100%);
+  position:relative;color:#161616;overflow:hidden;
+}
+.hero h1{font-size:3rem;font-weight:700;font-family:'Alice',serif;}
+.typing{
+  font-size:1.4rem;color:#0e0c01;white-space:nowrap;
+  border-right:3px solid #fff;overflow:hidden;width:0;
+  animation:typing 4s steps(40,end) infinite alternate,
+             blink 0.7s infinite;
+}
+@keyframes typing{from{width:0} to{width:75%}}
+@keyframes blink{0%,100%{border-color:transparent}50%{border-color:white}}
+.hero-img{
+  max-width:250px;border-radius:50%;
+  border:5px solid rgba(255,255,255,0.3);
+  box-shadow:0 0 25px rgba(0,0,0,0.5);
+  animation: bounce-dance 2s infinite ease-in-out;
+    
+     
+}
+ @keyframes bounce-dance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    15% { transform: translateY(-2px) rotate(2deg); }
+    20% { transform: translateY(0) rotate(-2deg); }
+    40% { transform: translateY(-2px) rotate(2deg); }
+  }
+
+
+.particle{
+  position:absolute;width:6px;height:6px;
+  background:rgba(255,255,255,0.5);
+  border-radius:50%;animation:float 10s linear infinite;
+}
+@keyframes float{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+
+/* ===== ABOUT ===== */
+#about {
+  background: #f4f4f4;
+  padding: 80px 0;
+}
+.about-title {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeDown 1s ease forwards;
+}
+.about-title h2 { font-weight: 700; }
+.about-title p { color: #555; }
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PERSONAL CARD ===== */
+.card-custom {
+  border-radius: 20px;
+  padding: 30px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.card-custom:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+.personal-card {
+  background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+  color: #333;
+}
+.card-custom h4 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.card-custom ul { list-style: none; padding: 0; }
+.card-custom ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+.download-cv .cv-btn {
+  background: #fff;
+  color: #ff5f6d;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.download-cv .cv-btn:hover {
+  background: #ff5f6d;
+  color: #fff;
+}
+
+/* ===== EDUCATION CARDS ===== */
+.education-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.edu-card {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-radius: 20px;
+  padding: 25px 20px;
+  width: 250px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.edu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* ===== SKILLS ===== */
+.skill-card { perspective: 1000px; margin-bottom: 20px; }
+.skill-inner {
+  position: relative; width: 100%; height: 180px; text-align: center;
+  transition: transform 0.6s; transform-style: preserve-3d;
+}
+.skill-card:hover .skill-inner { transform: rotateY(180deg); }
+.skill-front, .skill-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border: ridge rgb(148, 133, 133) 2px;
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; border-radius: 10px; background: white;
+}
+.skill-back { transform: rotateY(180deg); padding: 15px; }
+
+/* ===== PROJECTS ===== */
+#projects {
+  background: linear-gradient(135deg, #f9fafc, #e9ecef);
+  padding: 80px 0;
+}
+.project-card {
+  border-radius: 15px;
+  color: #fff;
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+  padding: 25px;
+  text-align: center;
+  height: 100%;
+}
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.project-card h5 { font-weight: 700; color: black;}
+.project-card h6 { font-size: 0.9rem; opacity: 0.9; margin-bottom: 10px; color: black; font-weight: bolder;}
+.project-card p { font-size: 0.95rem; margin-bottom: 20px; color: black; font-weight: bolder;}
+.project-buttons a { margin: 5px; border-radius: 8px;color: black;font-weight: bolder;}
+
+/* Gradient colors for projects */
+.project1 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+
+.project2 { background: linear-gradient(135deg, #f6d365, #fda085); }
+
+.project3 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+
+.project4 { background: linear-gradient(135deg, #f6d365, #fda085); }
+
+.project5 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+
+.project6 { background: linear-gradient(135deg, #f6d365, #fda085); }
+.project7 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+.project8 { background: linear-gradient(135deg, #f6d365, #fda085); }
+
+/* ===== CONTACT ===== */
+#contact{
+  position:relative;
+  background:linear-gradient(135deg,#d4d5dd 0%,#81c2d3 100%);
+  padding:80px 0;color:white;overflow:hidden;
+}
+.contact-glass{
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  padding:40px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+.form-floating label{color:#333;}
+.form-control,
+.form-control:focus{
+  background:rgba(255,255,255,0.8);
+  border:none;
+  box-shadow:none;
+}
+.contact-icon i{
+  font-size:2rem;color:rgb(144, 6, 88);
+  margin:0 15px;
+  transition:transform 0.3s;
+}
+.contact-icon i:hover{transform:scale(1.2);color:#fff;}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: #fff;
+}
+#scrollTopBtn {
+  position: fixed; bottom: 30px; right: 30px;
+  background: #ffc107; color: #222; border: none;
+  border-radius: 50%; width: 50px; height: 50px;
+  font-size: 1.5rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+#scrollTopBtn:hover { background: rgb(209, 106, 168); }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#" style="color: rgb(144, 6, 88); font-size: 25px;">Mervin's Portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navMenu">
+      <ul class="navbar-nav ms-auto navbar-light">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center text-center text-lg-start">
+      <div class="col-lg-6">
+        <h1 style="font-family: cursive;">Hello👋, I'm <span style="color: rgb(144, 6, 88);">Mervin</span></h1>
+        <br>
+        <div class="typing" style="font-weight: bolder;font-family:'Times New Roman', Times, serif;font-size: 35px;color:rgba(97, 21, 21, 0.912);">Full-Stack Developer (MERN) </div>
+        <p class="mt-4" style="font-size: 25px;font-family:serif">"I build scalable web apps with modern UI and strong backend logic"</p>
+        <a href="#projects" class="btn btn-dark btn-lg mt-3 me-2" style="background-color:rgb(144, 6, 88) ;">View Projects</a>
+        <a href="#contact" class="btn btn-outline-light btn-lg mt-3" style="color: rgb(144, 6, 88);font-weight: bold;">Hire Me</a>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+        <img src="images/mervin passport.jpeg.jpg" class="hero-img" alt="Profile Photo">
+      </div>
+    </div>
+  </div>
+  <div class="particle" style="left:10%; animation-duration:12s;"></div>
+  <div class="particle" style="left:30%; animation-duration:9s;"></div>
+  <div class="particle" style="left:50%; animation-duration:11s;"></div>
+  <div class="particle" style="left:70%; animation-duration:10s;"></div>
+  <div class="particle" style="left:90%; animation-duration:8s;"></div>
+</section>
+
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-title">
+      <h2>About Me</h2>
+      <p>I’m a passionate full-stack developer creating modern, responsive, and scalable web applications.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card-custom personal-card">
+          <h4><i class="fa fa-user"></i> Personal Details</h4>
+          <ul>
+            <li><strong>Name:</strong> Mervin M</li>
+            <li><strong>Email:</strong> mervinm30102002@gmail.com</li>
+            <li><strong>Phone:</strong> +91 9384220851</li>
+            <li><strong>Location:</strong> India</li>
+            <li><strong>Role:</strong> MERN Full Stack Developer</li>
+          </ul>
+          <div class="download-cv mt-3">
+            <a href="resume/Mervin_Resume-pdf.pdf" download class="cv-btn"><i class="fa fa-download"></i> Download CV</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h4><i class="fa fa-graduation-cap"></i> Education</h4>
+        <div class="education-cards">
+          <div class="edu-card"><h5>BE (ECE)</h5><p>Anna University<br>2021 – 2024</p></div>
+          <div class="edu-card"><h5>Diploma (ECE)</h5><p>DOTE University<br>2019 – 2021</p></div>
+          <div class="edu-card"><h5>Secondary School</h5><p>Maruthi Vidyalaya<br>2017 – 2018</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-5 text-center" >
+  <div class="container" >
+    <h2 class="fw-bold mb-5">Skills</h2>
+    <div class="row g-4">
+
+      <!-- HTML5 -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-html5 fa-3x text-danger"></i>
+              <h5>HTML5</h5>
+            </div>
+            <div class="skill-back">
+              Semantic markup, modern HTML standards, and accessibility.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CSS3 -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-css3-alt fa-3x text-primary"></i>
+              <h5>CSS3</h5>
+            </div>
+            <div class="skill-back">
+              Responsive layouts, animations, and modern styling techniques.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-bootstrap fa-3x text-purple"></i>
+              <h5>Bootstrap</h5>
+            </div>
+            <div class="skill-back">
+              Rapid responsive design with Bootstrap 5 framework.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-js-square fa-3x text-warning"></i>
+              <h5>JavaScript</h5>
+            </div>
+            <div class="skill-back">
+              Dynamic web interactions and ES6+ modern features.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- React.js -->
+      <div class="col-6 col-md-4">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-react fa-3x text-info"></i>
+              <h5>React.js</h5>
+            </div>
+            <div class="skill-back">
+              Building reusable UI components and single-page applications.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESTful API -->
+      <div class="col-6 col-md-4">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fas fa-server fa-3x text-success"></i>
+              <h5>REST API</h5>
+            </div>
+            <div class="skill-back">
+              Designing RESTful APIs with Node.js and Express.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Node.js -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fab fa-node-js fa-3x text-success"></i>
+              <h5>Node.js</h5>
+            </div>
+            <div class="skill-back">
+              Server-side development and backend logic with Node.js.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Express.js -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fas fa-cogs fa-3x text-dark"></i>
+              <h5>Express.js</h5>
+            </div>
+            <div class="skill-back">
+              Web framework for Node.js for building APIs and servers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MySQL -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fas fa-database fa-3x text-secondary"></i>
+              <h5>MySQL</h5>
+            </div>
+            <div class="skill-back">
+              Relational database design, queries, and optimization.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MongoDB -->
+      <div class="col-6 col-md-2">
+        <div class="skill-card">
+          <div class="skill-inner">
+            <div class="skill-front">
+              <i class="fas fa-leaf fa-3x text-success"></i>
+              <h5>MongoDB</h5>
+            </div>
+            <div class="skill-back">
+              NoSQL database, collections, and aggregation pipelines.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5" style="color:black;">Projects</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="project-card project1"><h5>E-commerce Website</h5>
+        <h6 style="font-size: 17px;">[HTML , CSS]</h6><p>Developed an E-commerce platform for farmers to sell produce online.</p>
+        <div class="project-buttons"><a href="https://github.com/Mervin3012/Mervin3012.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a>
+        <a href=" https://mervin3012.github.io/Mervin3012/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="project-card project2"><h5>Mens Dress Website</h5><h6 style="font-size: 17px;">[Bootstrap , JavaScript]</h6><p>Responsive clothing website with elegant layout and interactive features.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/Dress-website.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a><a href="https://mervin3012.github.io/Dress-website/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="project-card project3"><h5>Home Appliances Website</h5><h6 style="font-size: 17px;">[React JS]</h6><p>Interactive site for browsing appliances with Add-to-Cart functionality.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/home-appliances.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a><a href="https://mervin3012.github.io/home-appliances/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="project-card project4"><h5>CRUD Operation </h5><h6 style="font-size: 17px;">[React + Mysql]</h6><p>Full-stack CRUD app for managing and updating live data.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/React-Mysql-Crud-Client.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Client Side</a><a href="https://github.com/Mervin3012/React-Mysql-Crud-Server.git" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Server Side</a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="project-card project5"><h5>CRUD Operation </h5><h6 style="font-size: 17PX;">[React + MongoDB]</h6><p>Full MERN stack CRUD application with dynamic database integration.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/React-MongoDB-Crud-Client.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Client side</a><a href="https://github.com/Mervin3012/React-MongoDB-Crud-Server.git" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Server Side</a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="project-card project6"><h5>Furniture Webpage</h5><h6 style="font-size: 17px;">[HTML , CSS , JS]</h6><p>Beautiful responsive site showcasing furniture collections.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/Task-Furniture-Mervin.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a><a href=" https://mervin3012.github.io/Task-Furniture-Mervin/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+       <div class="col-md-6 col-lg-4"><div class="project-card project7"><h5>Dental Webpage</h5><h6 style="font-size: 17px;">[HTML , CSS , JS]</h6><p>Beautiful responsive site showcasing dental appoinment page.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/Dental-Task-Mervin30.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a><a href="https://mervin3012.github.io/Dental-Task-Mervin30/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="project-card project8"><h5>Real-Estate Webpage</h5><h6 style="font-size: 17px;">[HTML , CSS , JS]</h6><p>Beautiful responsive site showcasing Real-Estate site collections.</p><div class="project-buttons"><a href="https://github.com/Mervin3012/Real-Estate-Task-Mervin.git" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i> Source</a><a href=" https://mervin3012.github.io/Real-Estate-Task-Mervin/" class="btn btn-light btn-sm"><i class="fa fa-external-link-alt"></i> Live</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+ <section id="contact">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4 text-white" >Contact Me</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="contact-glass">
+          <form>
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+              <label for="name"><i class="fa fa-user me-2"></i>Your Name</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+              <label for="email"><i class="fa fa-envelope me-2"></i>Your Email</label>
+            </div>
+            <div class="form-floating mb-3">
+              <textarea class="form-control" placeholder="Your Message" id="message" style="height:150px" required></textarea>
+              <label for="message"><i class="fa fa-comment me-2"></i>Your Message</label>
+            </div>
+            <button type="submit" class="btn btn-warning w-100 py-2 fw-bold">Send Message</button>
+          </form>
+          <div class="text-center mt-4 contact-icon">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Mervin | All Rights Reserved.</p>
+</footer>
+
+<button id="scrollTopBtn"><i class="fa fa-arrow-up"></i></button>
+
+<script>
+let scrollBtn = document.getElementById("scrollTopBtn");
+window.onscroll = () => {
+  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300)
+    scrollBtn.style.display = "flex";
+  else scrollBtn.style.display = "none";
+};
+scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
